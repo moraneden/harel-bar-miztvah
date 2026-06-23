@@ -1,47 +1,63 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
-    <title>בר מצווה - הראל חוגג 13</title>
-    <style>
-        body, html { 
-            margin: 0; 
-            padding: 0; 
-            height: 100%; 
-            width: 100%; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            background-color: #e4ebf3; 
-        }
-        .invitation-container { 
-            position: relative; 
-            width: 100%; 
-            max-width: 430px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-        }
-        .invitation-img { 
-            width: 100%; 
-            height: auto; 
-            display: block; 
-        }
-        /* RSVP overlay positioned exactly over the RSVP text area */
-        .rsvp-overlay { 
-            position: absolute; 
-            bottom: 6%; 
-            width: 50%; 
-            left: 25%; 
-            height: 8%; 
-            cursor: pointer; 
-            z-index: 10; 
-        }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>הראל חוגג בר מצווה</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    height: 100%;
+    background: #e8eef5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .invite {
+    position: relative;
+    height: 96vh;
+    max-width: 96vw;
+    aspect-ratio: 1753 / 2480;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 55px rgba(40, 60, 100, 0.35);
+  }
+
+  .invite img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* clickable RSVP link sitting exactly over the "HARELBARMITZVAH" text */
+  .rsvp-hotspot {
+    position: absolute;
+    left: 25%;
+    width: 50%;
+    top: 84.5%;
+    height: 5%;
+    border-radius: 6px;
+    cursor: pointer;
+    /* transparent by default; gentle highlight on hover */
+    background: transparent;
+    transition: background 0.15s ease;
+  }
+  .rsvp-hotspot:hover,
+  .rsvp-hotspot:focus-visible {
+    background: rgba(47, 90, 160, 0.12);
+    outline: none;
+  }
+</style>
 </head>
 <body>
-    <div class="invitation-container">
-        <img src="invitation.jpg" alt="הזמנה לבר מצווה - הראל חוגג 13" class="invitation-img">
-        <a href="/rsvp" class="rsvp-overlay" aria-label="אישור הגעה"></a>
-    </div>
+  <div class="invite">
+    <img src="assets/invitation.png" alt="הזמנה לבר מצווה של הראל - 03/09/26, יום חמישי 14:30, אורנית" />
+    <a class="rsvp-hotspot" href="rsvp.html" aria-label="אישור הגעה - HARELBARMITZVAH"></a>
+  </div>
 </body>
 </html>
