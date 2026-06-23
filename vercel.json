@@ -3,6 +3,7 @@
   "builds": [
     { "src": "index.html", "use": "@vercel/static" },
     { "src": "rsvp.html", "use": "@vercel/static" },
+    { "src": "assets/**", "use": "@vercel/static" },
     { "src": "invitation.jpg", "use": "@vercel/static" },
     { "src": "invitation.pdf", "use": "@vercel/static" },
     { "src": "api/rsvp.js", "use": "@vercel/node" }
