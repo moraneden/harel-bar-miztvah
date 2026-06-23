@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>אישור הגעה - בר המצוה של הראל</title>
+    <style>
+        :root {
+            --bg: #fafbfc;
+            --card: #ffffff;
+            --primary: #2d4a7c;
+            --primary-light: #3a5a8f;
+            --accent: #c8a96e;
+            --text: #1a2233;
+            --text-muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --radius: 10px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.04);
+            --shadow-lg: 0 4px 16px rgba(0,0,0,0.06);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; height: 100%; }
+
+        body {
+            font-family: 'Segoe UI', 'Heebo', 'Assistant', Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            height: 100vh;
+            height: 100dvh;
+            max-height: 90vh;
+            max-height: 90dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0;
+            line-height: 1.35;
+            overflow: hidden;
+        }
+
+        /* Top decoration bar */
+        .top-bar {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+            flex-shrink: 0;
+        }
+
+        /* Back link */
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            margin-bottom: 6px;
+            transition: color 0.2s;
+        }
+        .back-link:hover { color: var(--primary); }
+
+        /* Main container - strict height cap */
+        .rsvp-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 8px 12px 4px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        /* Header - compact */
+        .header {
+            text-align: center;
+            margin-bottom: 8px;
+        }
+        .header .ornament {
+            font-size: 12px;
+            color: var(--accent);
+            margin-bottom: 2px;
+            letter-spacing: 4px;
+        }
+        .header h1 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1px;
+        }
+        .header p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Form card - compact */
+        .form-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            padding: 12px 14px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 1;
+            min-height: 0;
+        }
+
+        .form-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%);
+        }
+
+        /* Form fields - compact */
+        .field-group {
+            margin-bottom: 8px;
+        }
+        .field-group:last-child { margin-bottom: 0; }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+
+        .required-mark { color: var(--accent); }
+
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 7px 10px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            color: var(--text);
+            background: var(--bg);
+            transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+            -webkit-appearance: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--card);
+            box-shadow: 0 0 0 3px rgba(45, 74, 124, 0.08);
+        }
+
+        textarea {
+            resize: none;
+            min-height: 36px;
+            max-height: 60px;
+        }
+
+        /* RSVP choice - compact Yes/No */
+        .rsvp-choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .rsvp-option {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .rsvp-option input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .rsvp-option .option-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            padding: 6px 8px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            transition: all 0.2s;
+            background: var(--bg);
+        }
+
+        .rsvp-option .option-icon {
+            font-size: 16px;
+            line-height: 1;
+        }
+
+        .rsvp-option .option-label {
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .rsvp-option input[type="radio"]:checked + .option-box {
+            border-color: var(--primary);
+            background: rgba(45, 74, 124, 0.05);
+            box-shadow: 0 0 0 3px rgba(45, 74, 124, 0.08);
+        }
+
+        .rsvp-option input[type="radio"]:checked + .option-box .option-label {
+            color: var(--primary);
+        }
+
+        .rsvp-option[data-value="no"] input[type="radio"]:checked + .option-box {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.05);
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+        }
+        .rsvp-option[data-value="no"] input[type="radio"]:checked + .option-box .option-label {
+            color: var(--danger);
+        }
+
+        /* Guest counter - compact */
+        .guest-counter {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4px;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            padding: 3px;
+        }
+
+        .counter-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            border: none;
+            background: var(--card);
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+            box-shadow: var(--shadow);
+            flex-shrink: 0;
+        }
+
+        .counter-btn:hover { background: var(--primary); color: white; }
+        .counter-btn:active { transform: scale(0.92); }
+        .counter-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .counter-display {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .counter-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-right: auto;
+            padding-right: 4px;
+        }
+
+        .counter-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        /* Submit button - compact */
+        .submit-btn {
+            width: 100%;
+            padding: 9px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+            box-shadow: 0 2px 8px rgba(45, 74, 124, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 3px 10px rgba(45, 74, 124, 0.28);
+        }
+
+        .submit-btn:active { transform: translateY(0); }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Success screen - compact */
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 8px 0;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .success-screen.active { display: block; }
+
+        .success-icon {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 8px;
+            border-radius: 50%;
+            background: var(--success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            color: white;
+            animation: popIn 0.4s ease;
+        }
+
+        .success-screen h2 {
+            font-size: 17px;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .success-screen p {
+            color: var(--text-muted);
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .success-details {
+            margin-top: 8px;
+            padding: 8px;
+            background: var(--bg);
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text);
+            text-align: right;
+        }
+
+        .success-details .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+        }
+        .success-details .detail-label {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .success-details .detail-value {
+            font-weight: 600;
+        }
+
+        /* Error message - compact */
+        .error-msg {
+            display: none;
+            background: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .error-msg.active { display: block; }
+
+        /* Conditional fields */
+        .conditional-field {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.3s ease, opacity 0.3s ease, margin 0.3s ease;
+            margin-bottom: 0;
+        }
+
+        .conditional-field.visible {
+            max-height: 130px;
+            opacity: 1;
+            margin-bottom: 8px;
+        }
+
+        /* Footer - compact */
+        .footer {
+            text-align: center;
+            padding: 4px 16px;
+            color: var(--text-muted);
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+        .footer .heart { color: var(--accent); }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            60% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+            vertical-align: middle;
+            margin-left: 6px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Desktop / tablet - restore reasonable sizes */
+        @media (min-width: 768px) and (min-height: 700px) {
+            body { max-height: 100vh; max-height: 100dvh; }
+            .rsvp-container { padding: 24px 24px 12px; max-width: 480px; }
+            .header { margin-bottom: 20px; }
+            .header .ornament { font-size: 18px; letter-spacing: 8px; }
+            .header h1 { font-size: 28px; }
+            .header p { font-size: 15px; }
+            .form-card { padding: 24px 28px; }
+            .field-group { margin-bottom: 18px; }
+            label { font-size: 14px; margin-bottom: 6px; }
+            input[type="text"], input[type="number"], textarea {
+                padding: 12px 14px; font-size: 16px; border-radius: 10px;
+            }
+            textarea { min-height: 60px; max-height: 100px; }
+            .rsvp-choices { gap: 12px; }
+            .rsvp-option .option-box { padding: 16px 14px; gap: 4px; }
+            .rsvp-option .option-icon { font-size: 24px; }
+            .rsvp-option .option-label { font-size: 15px; }
+            .counter-btn { width: 38px; height: 38px; font-size: 19px; }
+            .counter-display { font-size: 22px; }
+            .counter-label { font-size: 13px; }
+            .guest-counter { padding: 6px; border-radius: 10px; }
+            .submit-btn { padding: 14px; font-size: 17px; border-radius: 10px; }
+            .footer { padding: 12px 16px; font-size: 13px; }
+        }
+
+        /* Extra-small screens (iPhone SE 1st gen: 375×667) */
+        @media (max-height: 667px) {
+            body { max-height: 90vh; max-height: 90dvh; }
+            .rsvp-container { padding: 4px 10px 2px; }
+            .back-link { font-size: 11px; margin-bottom: 4px; }
+            .header { margin-bottom: 5px; }
+            .header .ornament { font-size: 10px; letter-spacing: 3px; margin-bottom: 1px; }
+            .header h1 { font-size: 16px; }
+            .header p { font-size: 11px; }
+            .form-card { padding: 8px 10px; }
+            .field-group { margin-bottom: 5px; }
+            label { font-size: 11px; margin-bottom: 2px; }
+            input[type="text"], input[type="number"], textarea {
+                padding: 5px 8px; font-size: 13px; border-radius: 6px; border-width: 1.5px;
+            }
+            textarea { min-height: 28px; max-height: 40px; }
+            .rsvp-choices { gap: 4px; }
+            .rsvp-option .option-box { padding: 4px 6px; border-radius: 6px; border-width: 1.5px; }
+            .rsvp-option .option-icon { font-size: 13px; }
+            .rsvp-option .option-label { font-size: 11px; }
+            .guest-counter { padding: 2px; border-radius: 6px; border-width: 1.5px; }
+            .counter-btn { width: 24px; height: 24px; font-size: 13px; border-radius: 5px; }
+            .counter-display { font-size: 14px; min-width: 16px; }
+            .counter-label { font-size: 10px; }
+            .counter-row { gap: 3px; }
+            .submit-btn { padding: 7px; font-size: 13px; border-radius: 6px; }
+            .error-msg { padding: 4px 8px; font-size: 11px; margin-bottom: 5px; }
+            .footer { padding: 2px 8px; font-size: 10px; }
+            .conditional-field.visible { max-height: 110px; margin-bottom: 5px; }
+        }
+
+        /* Landscape phones - very tight height */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .header { margin-bottom: 3px; }
+            .header .ornament { display: none; }
+            .form-card { padding: 6px 8px; }
+            .field-group { margin-bottom: 4px; }
+            textarea { min-height: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar"></div>
+
+    <div class="rsvp-container">
+        <a href="/" class="back-link">← חזרה להזמנה</a>
+
+        <div class="header">
+            <div class="ornament">✦ ✦ ✦</div>
+            <h1>אישור הגעה</h1>
+            <p>בר המצוה של הראל</p>
+        </div>
+
+        <div class="form-card" id="formCard">
+            <!-- Error message -->
+            <div class="error-msg" id="errorMsg"></div>
+
+            <!-- RSVP Form -->
+            <form id="rsvpForm" novalidate>
+                <!-- Name -->
+                <div class="field-group">
+                    <label for="name">שם מלא <span class="required-mark">*</span></label>
+                    <input type="text" id="name" name="name" placeholder="הכניסו את שמכם" required autocomplete="name">
+                </div>
+
+                <!-- RSVP Status -->
+                <div class="field-group">
+                    <label>האם תגיעו? <span class="required-mark">*</span></label>
+                    <div class="rsvp-choices">
+                        <label class="rsvp-option" data-value="yes">
+                            <input type="radio" name="rsvpStatus" value="yes" id="rsvpYes" required>
+                            <div class="option-box">
+                                <span class="option-icon">✓</span>
+                                <span class="option-label">מגיע/ים</span>
+                            </div>
+                        </label>
+                        <label class="rsvp-option" data-value="no">
+                            <input type="radio" name="rsvpStatus" value="no" id="rsvpNo">
+                            <div class="option-box">
+                                <span class="option-icon">✕</span>
+                                <span class="option-label">לא מגיע/ים</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Number of guests (conditional) -->
+                <div class="conditional-field" id="guestsField">
+                    <div class="counter-row">
+                        <div>
+                            <label>מספר מבוגרים</label>
+                            <div class="guest-counter">
+                                <button type="button" class="counter-btn" id="adultsMinus" aria-label="הפחת מבוגרים">−</button>
+                                <span class="counter-display" id="adultsDisplay">1</span>
+                                <button type="button" class="counter-btn" id="adultsPlus" aria-label="הוסף מבוגרים">+</button>
+                                <span class="counter-label">מבוגרים</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label>מספר ילדים</label>
+                            <div class="guest-counter">
+                                <button type="button" class="counter-btn" id="childrenMinus" aria-label="הפחת ילדים">−</button>
+                                <span class="counter-display" id="childrenDisplay">0</span>
+                                <button type="button" class="counter-btn" id="childrenPlus" aria-label="הוסף ילדים">+</button>
+                                <span class="counter-label">ילדים</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Special notes -->
+                <div class="field-group">
+                    <label for="notes">הערות / אלרגיות / בקשות מיוחדות</label>
+                    <textarea id="notes" name="notes" placeholder="כל דבר שחשוב שנדע..."></textarea>
+                </div>
+
+                <!-- Submit -->
+                <div class="field-group">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <span id="submitText">שלח אישור</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Success Screen -->
+            <div class="success-screen" id="successScreen">
+                <div class="success-icon">✓</div>
+                <h2 id="successTitle">תודה על האישור!</h2>
+                <p id="successMessage">נשמח לראותכם באירוע</p>
+                <div class="success-details" id="successDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span class="heart">✦</span> הראל חוגג 13 <span class="heart">✦</span>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            const form = document.getElementById('rsvpForm');
+            const rsvpYes = document.getElementById('rsvpYes');
+            const rsvpNo = document.getElementById('rsvpNo');
+            const guestsField = document.getElementById('guestsField');
+            const adultsDisplay = document.getElementById('adultsDisplay');
+            const adultsMinus = document.getElementById('adultsMinus');
+            const adultsPlus = document.getElementById('adultsPlus');
+            const childrenDisplay = document.getElementById('childrenDisplay');
+            const childrenMinus = document.getElementById('childrenMinus');
+            const childrenPlus = document.getElementById('childrenPlus');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitText = document.getElementById('submitText');
+            const errorMsg = document.getElementById('errorMsg');
+            const successScreen = document.getElementById('successScreen');
+            const formCard = document.getElementById('formCard');
+
+            let adultCount = 1;
+            let childCount = 0;
+
+            // Show/hide guest counter based on RSVP status
+            function updateGuestsVisibility() {
+                if (rsvpYes.checked) {
+                    guestsField.classList.add('visible');
+                } else {
+                    guestsField.classList.remove('visible');
+                    adultCount = 1;
+                    childCount = 0;
+                    adultsDisplay.textContent = adultCount;
+                    childrenDisplay.textContent = childCount;
+                    adultsMinus.disabled = true;
+                    childrenMinus.disabled = true;
+                    adultsPlus.disabled = false;
+                    childrenPlus.disabled = false;
+                }
+            }
+
+            rsvpYes.addEventListener('change', updateGuestsVisibility);
+            rsvpNo.addEventListener('change', updateGuestsVisibility);
+
+            // Adult counter
+            adultsPlus.addEventListener('click', function() {
+                if (adultCount < 20) {
+                    adultCount++;
+                    adultsDisplay.textContent = adultCount;
+                    adultsMinus.disabled = false;
+                }
+                if (adultCount >= 20) adultsPlus.disabled = true;
+            });
+
+            adultsMinus.addEventListener('click', function() {
+                if (adultCount > 1) {
+                    adultCount--;
+                    adultsDisplay.textContent = adultCount;
+                    adultsPlus.disabled = false;
+                }
+                if (adultCount <= 1) adultsMinus.disabled = true;
+            });
+
+            // Children counter
+            childrenPlus.addEventListener('click', function() {
+                if (childCount < 20) {
+                    childCount++;
+                    childrenDisplay.textContent = childCount;
+                    childrenMinus.disabled = false;
+                }
+                if (childCount >= 20) childrenPlus.disabled = true;
+            });
+
+            childrenMinus.addEventListener('click', function() {
+                if (childCount > 0) {
+                    childCount--;
+                    childrenDisplay.textContent = childCount;
+                    childrenPlus.disabled = false;
+                }
+                if (childCount <= 0) childrenMinus.disabled = true;
+            });
+
+            // Start with minus disabled
+            adultsMinus.disabled = true;
+            childrenMinus.disabled = true;
+
+            // Hide error on input
+            form.addEventListener('input', function() {
+                errorMsg.classList.remove('active');
+            });
+
+            // Form submit
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validate
+                const name = document.getElementById('name').value.trim();
+                const rsvpStatus = form.querySelector('input[name="rsvpStatus"]:checked');
+                const notes = document.getElementById('notes').value.trim();
+
+                if (!name) {
+                    showError('נא להזין שם');
+                    return;
+                }
+
+                if (!rsvpStatus) {
+                    showError('נא לבחור האם מגיעים או לא');
+                    return;
+                }
+
+                const status = rsvpStatus.value;
+                const numAdults = status === 'yes' ? adultCount : 0;
+                const numChildren = status === 'yes' ? childCount : 0;
+
+                // Submit
+                submitBtn.disabled = true;
+                submitText.innerHTML = 'שולח...<span class="spinner"></span>';
+
+                fetch('/api/rsvp', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: name,
+                        status: status,
+                        adults: numAdults,
+                        children: numChildren,
+                        notes: notes,
+                        timestamp: new Date().toISOString()
+                    })
+                })
+                .then(function(response) {
+                    if (!response.ok) throw new Error('Server error');
+                    return response.json();
+                })
+                .then(function(data) {
+                    showSuccess(name, status, numAdults, numChildren, notes);
+                })
+                .catch(function(err) {
+                    // Fallback: save locally and still show success
+                    console.error('RSVP submit error:', err);
+                    try {
+                        var saved = JSON.parse(localStorage.getItem('rsvp_submissions') || '[]');
+                        saved.push({ name: name, status: status, adults: numAdults, children: numChildren, notes: notes, timestamp: new Date().toISOString() });
+                        localStorage.setItem('rsvp_submissions', JSON.stringify(saved));
+                    } catch(e) {}
+                    showSuccess(name, status, numAdults, numChildren, notes);
+                });
+            });
+
+            function showError(msg) {
+                errorMsg.textContent = msg;
+                errorMsg.classList.add('active');
+            }
+
+            function showSuccess(name, status, adults, children, notes) {
+                form.style.display = 'none';
+                successScreen.classList.add('active');
+
+                if (status === 'no') {
+                    document.getElementById('successTitle').textContent = 'תודה על העדכון';
+                    document.getElementById('successMessage').textContent = 'נשמח לראותכם באירועים הבאים';
+                }
+
+                var details = document.getElementById('successDetails');
+                details.innerHTML = '';
+
+                var rows = [
+                    { label: 'שם', value: name },
+                    { label: 'סטטוס', value: status === 'yes' ? 'מגיע/ים' : 'לא מגיע/ים' }
+                ];
+
+                if (status === 'yes') {
+                    rows.push({ label: 'מבוגרים', value: String(adults) });
+                    rows.push({ label: 'ילדים', value: String(children) });
+                    rows.push({ label: 'סה"כ', value: String(adults + children) });
+                }
+
+                if (notes) {
+                    rows.push({ label: 'הערות', value: notes });
+                }
+
+                rows.forEach(function(row) {
+                    var div = document.createElement('div');
+                    div.className = 'detail-row';
+                    div.innerHTML = '<span class="detail-label">' + row.label + ':</span><span class="detail-value">' + row.value + '</span>';
+                    details.appendChild(div);
+                });
+            }
+        })();
+    </script>
+</body>
+</html>

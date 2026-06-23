@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "rsvp.html", "use": "@vercel/static" },
+    { "src": "invitation.jpg", "use": "@vercel/static" },
+    { "src": "invitation.pdf", "use": "@vercel/static" },
+    { "src": "api/rsvp.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/rsvp", "dest": "/rsvp.html" },
+    { "src": "/api/rsvp", "dest": "/api/rsvp.js" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "bar-mitzvah-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bar Mitzvah site for Harel - harelbarmitzvah.party",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod --yes"
+  }
+}
